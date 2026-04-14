@@ -1,0 +1,744 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#F5C842;--g2:rgba(245,200,66,0.12);--g3:rgba(245,200,66,0.06);
+  --p:var(--color-background-primary);--s:var(--color-background-secondary);--t:var(--color-background-tertiary);
+  --b:var(--color-border-tertiary);--bh:var(--color-border-secondary);--bp:var(--color-border-primary);
+  --tx:var(--color-text-primary);--t2:var(--color-text-secondary);--t3:var(--color-text-tertiary);
+  --red:var(--color-text-danger);--green:var(--color-text-success);--blue:var(--color-text-info);
+  --rbg:var(--color-background-danger);--gbg:var(--color-background-success);--bbg:var(--color-background-info);
+  --rbr:var(--color-border-danger);--gbr:var(--color-border-success);--bbr:var(--color-border-info);
+  --r:var(--border-radius-md);--rl:var(--border-radius-lg);
+  --warn:var(--color-text-warning);--wbg:var(--color-background-warning);--wbr:var(--color-border-warning);
+}
+body{font-family:var(--font-sans,sans-serif);color:var(--tx)}
+
+.app{display:flex;flex-direction:column;min-height:600px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--p);border-bottom:0.5px solid var(--b)}
+.logo{display:flex;align-items:center;gap:10px}
+.sq-wrap{width:24px;height:24px;position:relative;flex-shrink:0}
+.sq-a{position:absolute;width:12px;height:12px;background:var(--g);top:0;left:0}
+.sq-b{position:absolute;width:12px;height:12px;background:var(--g);bottom:0;left:0;opacity:.65}
+.brand{font-size:15px;font-weight:500;color:var(--tx)}
+.brand-s{font-size:10px;color:var(--t2);letter-spacing:.08em}
+.badge{background:var(--g2);border:0.5px solid rgba(245,200,66,.35);color:var(--g);font-size:10px;padding:3px 9px;border-radius:4px;letter-spacing:.04em}
+
+.tabs{display:flex;gap:2px;padding:10px 20px 0;background:var(--p);border-bottom:0.5px solid var(--b);overflow-x:auto}
+.tab{background:none;border:none;border-bottom:2px solid transparent;color:var(--t2);font-size:12px;font-weight:500;padding:7px 14px;cursor:pointer;font-family:var(--font-sans,sans-serif);white-space:nowrap;transition:color .15s,border-color .15s}
+.tab:hover{color:var(--tx)}
+.tab.on{color:var(--g);border-bottom-color:var(--g)}
+
+.body{padding:16px 20px;background:var(--t)}
+.view{display:none}.view.on{display:block}
+
+.card{background:var(--p);border:0.5px solid var(--b);border-radius:var(--rl);padding:14px 16px;margin-bottom:10px}
+.card-hd{font-size:10px;font-weight:500;color:var(--t2);text-transform:uppercase;letter-spacing:.09em;margin-bottom:10px}
+
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+
+.stat{background:var(--s);border-radius:var(--r);padding:12px;text-align:center}
+.stat-v{font-size:22px;font-weight:500;color:var(--g);display:block;line-height:1}
+.stat-l{font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:.07em;margin-top:4px;display:block}
+
+.row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:0.5px solid var(--b)}
+.row:last-child{border-bottom:none}
+.row-name{font-size:13px;font-weight:500;color:var(--tx);min-width:100px}
+.row-meta{font-size:11px;color:var(--t2);flex:1;padding:0 10px}
+
+.pill{font-size:10px;padding:3px 8px;border-radius:4px;font-weight:500}
+.pill.g{background:var(--gbg);color:var(--green);border:0.5px solid var(--gbr)}
+.pill.y{background:var(--wbg);color:var(--warn);border:0.5px solid var(--wbr)}
+.pill.n{background:var(--s);color:var(--t3);border:0.5px solid var(--b)}
+.pill.b{background:var(--bbg);color:var(--blue);border:0.5px solid var(--bbr)}
+
+.tag-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{background:var(--s);border:0.5px solid var(--b);color:var(--t2);font-size:11px;padding:3px 9px;border-radius:4px}
+.tag.hi{background:var(--g2);border-color:rgba(245,200,66,.3);color:var(--g)}
+
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw{padding:12px;border-radius:var(--r);border:0.5px solid var(--b)}
+.sw.s{border-color:var(--gbr);background:var(--gbg)}
+.sw.w{border-color:var(--rbr);background:var(--rbg)}
+.sw.o{border-color:var(--bbr);background:var(--bbg)}
+.sw.th2{border-color:var(--wbr);background:var(--wbg)}
+.sw-lbl{font-size:10px;font-weight:500;letter-spacing:.07em;margin-bottom:6px}
+.sw.s .sw-lbl{color:var(--green)}.sw.w .sw-lbl{color:var(--red)}
+.sw.o .sw-lbl{color:var(--blue)}.sw.th2 .sw-lbl{color:var(--warn)}
+.sw-txt{font-size:11px;color:var(--t2);line-height:1.7}
+
+.todo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:0.5px solid var(--b)}
+.todo-item:last-child{border-bottom:none}
+.todo-num{font-size:10px;color:var(--t3);font-weight:500;min-width:18px;padding-top:2px}
+.todo-body{flex:1}
+.todo-title{font-size:12px;color:var(--tx);margin-bottom:2px}
+.todo-area{font-size:10px;color:var(--t2)}
+.todo-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.prio{font-size:10px;padding:2px 7px;border-radius:4px}
+.prio.hi{background:var(--rbg);color:var(--red);border:0.5px solid var(--rbr)}
+.prio.md{background:var(--wbg);color:var(--warn);border:0.5px solid var(--wbr)}
+.st{font-size:10px;color:var(--t2);display:flex;align-items:center;gap:4px}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot.r{background:var(--red)}.dot.y{background:var(--warn)}.dot.g{background:var(--green)}
+
+.okr-wrap{margin-bottom:14px}
+.okr-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.okr-t{font-size:13px;font-weight:500;color:var(--tx)}
+.okr-p{font-size:12px;color:var(--g);font-weight:500}
+.bar-bg{height:4px;background:var(--s);border-radius:2px;overflow:hidden;margin-bottom:8px}
+.bar-fg{height:100%;background:var(--g);border-radius:2px;transition:width .6s ease}
+.okr-tasks{padding-left:8px;border-left:2px solid var(--b);display:flex;flex-direction:column;gap:4px}
+.okr-task{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--t2);cursor:pointer}
+.ck{width:13px;height:13px;border:1px solid var(--bh);border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.ck.on{background:var(--g);border-color:var(--g)}
+.ck.on::after{content:'';width:5px;height:3px;border-left:1.5px solid #000;border-bottom:1.5px solid #000;transform:rotate(-45deg) translateY(-1px)}
+.divider{height:0.5px;background:var(--b);margin:12px 0}
+
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.cal-day-hd{font-size:10px;color:var(--t3);text-align:center;padding:4px 0}
+.cal-day{min-height:52px;background:var(--s);border-radius:6px;padding:5px;border:0.5px solid var(--b);cursor:pointer;transition:border-color .15s;position:relative}
+.cal-day:hover{border-color:var(--bh)}
+.cal-day.today{border-color:rgba(245,200,66,.5);background:var(--g2)}
+.cal-day.has-post{border-color:var(--gbr);background:var(--gbg)}
+.cal-day-num{font-size:10px;color:var(--t2);font-weight:500}
+.cal-dot{width:5px;height:5px;border-radius:50%;margin-top:3px}
+.cal-dot.inst{background:var(--green)}.cal-dot.li{background:var(--blue)}.cal-dot.blog{background:var(--warn)}
+.cal-legend{display:flex;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.cal-legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t2)}
+.cal-legend-dot{width:7px;height:7px;border-radius:50%}
+
+.gen-area{background:var(--s);border:0.5px solid var(--b);border-radius:var(--r);padding:12px;margin-bottom:8px;min-height:80px;font-size:13px;color:var(--tx);line-height:1.65;white-space:pre-wrap}
+
+.sel-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.sel-btn{background:var(--s);border:0.5px solid var(--b);color:var(--t2);font-size:11px;padding:5px 11px;border-radius:5px;cursor:pointer;font-family:var(--font-sans,sans-serif);transition:all .15s}
+.sel-btn:hover{border-color:var(--bh);color:var(--tx)}
+.sel-btn.on{background:var(--g2);border-color:rgba(245,200,66,.4);color:var(--g)}
+
+.chat-msgs{background:var(--s);border:0.5px solid var(--b);border-radius:var(--r);padding:10px;min-height:200px;max-height:300px;overflow-y:auto;margin-bottom:8px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:90%;font-size:12px;line-height:1.6;padding:9px 12px;border-radius:8px}
+.msg.ai{background:var(--p);border:0.5px solid var(--b);align-self:flex-start;color:var(--tx)}
+.msg.us{background:var(--g2);border:0.5px solid rgba(245,200,66,.3);align-self:flex-end;color:var(--tx)}
+.msg-lbl{font-size:9px;font-weight:500;letter-spacing:.06em;margin-bottom:4px}
+.msg.ai .msg-lbl{color:var(--g)}.msg.us .msg-lbl{color:var(--t2)}
+.chat-row{display:flex;gap:6px}
+.chat-in{flex:1;background:var(--s);border:0.5px solid var(--b);color:var(--tx);font-size:12px;padding:8px 11px;border-radius:7px;font-family:var(--font-sans,sans-serif);outline:none}
+.chat-in:focus{border-color:rgba(245,200,66,.5)}
+.chat-in::placeholder{color:var(--t3)}
+.send-btn{background:var(--g);color:#000;border:none;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-sans,sans-serif)}
+.send-btn:hover{opacity:.88}.send-btn:active{transform:scale(.98)}
+.quick-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.q-btn{background:var(--s);border:0.5px solid var(--b);color:var(--t2);font-size:10px;padding:4px 9px;border-radius:4px;cursor:pointer;font-family:var(--font-sans,sans-serif)}
+.q-btn:hover{border-color:rgba(245,200,66,.35);color:var(--g)}
+
+.dots{display:flex;gap:4px;align-items:center;padding:8px 12px}
+.dt{width:6px;height:6px;background:var(--g);border-radius:50%;animation:bob .9s ease-in-out infinite}
+.dt:nth-child(2){animation-delay:.15s}.dt:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+
+.tone-grid{display:flex;flex-direction:column;gap:8px}
+.tone-row{display:flex;align-items:center;gap:8px}
+.tone-a,.tone-b{font-size:11px;color:var(--t2);min-width:72px}
+.tone-b{text-align:right}
+.tone-bar{flex:1;height:4px;background:var(--s);border-radius:2px;position:relative;border:0.5px solid var(--b)}
+.tone-dot{width:10px;height:10px;border-radius:50%;background:var(--g);border:1.5px solid var(--p);position:absolute;top:-3px;transform:translateX(-50%)}
+
+.arch-pair{display:flex;gap:10px;margin-bottom:10px}
+.arch-card{flex:1;padding:12px;border-radius:var(--r);border:0.5px solid rgba(245,200,66,.35);background:var(--g2)}
+.arch-card-n{font-size:13px;font-weight:500;color:var(--g);margin-bottom:3px}
+.arch-card-d{font-size:11px;color:var(--t2);line-height:1.5}
+.arch-card-ref{font-size:9px;color:var(--t3);margin-top:4px}
+
+.empty{text-align:center;padding:24px;color:var(--t2);font-size:12px}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Sistema operacional de marca DropReal — gestão de identidade, calendário editorial e agente de IA</h2>
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo">
+      <div class="sq-wrap"><div class="sq-a"></div><div class="sq-b"></div></div>
+      <div>
+        <div class="brand">DropReal</div>
+        <div class="brand-s">Cybersecurity &amp; Compliance</div>
+      </div>
+    </div>
+    <span class="badge">Sistema de Marca</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="goTab('home',this)">Visão geral</button>
+    <button class="tab" onclick="goTab('identidade',this)">Identidade</button>
+    <button class="tab" onclick="goTab('conteudo',this)">Conteúdo</button>
+    <button class="tab" onclick="goTab('todo',this)">To Do</button>
+    <button class="tab" onclick="goTab('okr',this)">OKRs</button>
+    <button class="tab" onclick="goTab('agente',this)">Agente IA</button>
+  </div>
+
+  <div class="body">
+
+    <!-- HOME -->
+    <div class="view on" id="v-home">
+      <div class="g3" style="margin-bottom:10px">
+        <div class="stat"><span class="stat-v" id="h-tarefas">11</span><span class="stat-l">Tarefas abertas</span></div>
+        <div class="stat"><span class="stat-v" id="h-pct">0%</span><span class="stat-l">Conclusão geral</span></div>
+        <div class="stat"><span class="stat-v">2</span><span class="stat-l">Canais ativos</span></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd">Alertas críticos</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div style="display:flex;align-items:flex-start;gap:8px;padding:8px;background:var(--rbg);border-radius:6px;border:0.5px solid var(--rbr)">
+              <div class="dot r" style="margin-top:3px;flex-shrink:0"></div>
+              <div style="font-size:11px;color:var(--red);line-height:1.5">Sem postura corporativa percebida. Ação urgente.</div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:8px;padding:8px;background:var(--rbg);border-radius:6px;border:0.5px solid var(--rbr)">
+              <div class="dot r" style="margin-top:3px;flex-shrink:0"></div>
+              <div style="font-size:11px;color:var(--red);line-height:1.5">Sem fee recorrente — fluxo financeiro instável.</div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:8px;padding:8px;background:var(--wbg);border-radius:6px;border:0.5px solid var(--wbr)">
+              <div class="dot y" style="margin-top:3px;flex-shrink:0"></div>
+              <div style="font-size:11px;color:var(--warn);line-height:1.5">Instagram em andamento — padronizar tom e frequência.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">Próximas ações recomendadas</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div style="display:flex;gap:8px;align-items:center">
+              <span style="font-size:10px;background:var(--g2);border:0.5px solid rgba(245,200,66,.3);color:var(--g);padding:2px 7px;border-radius:4px;flex-shrink:0">1</span>
+              <span style="font-size:11px;color:var(--tx)">Finalizar Guia de Comunicação com cliente</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span style="font-size:10px;background:var(--g2);border:0.5px solid rgba(245,200,66,.3);color:var(--g);padding:2px 7px;border-radius:4px;flex-shrink:0">2</span>
+              <span style="font-size:11px;color:var(--tx)">Criar calendário editorial 90 dias</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span style="font-size:10px;background:var(--g2);border:0.5px solid rgba(245,200,66,.3);color:var(--g);padding:2px 7px;border-radius:4px;flex-shrink:0">3</span>
+              <span style="font-size:11px;color:var(--tx)">Definir modelo de fee mensal e pacotes</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span style="font-size:10px;background:var(--g2);border:0.5px solid rgba(245,200,66,.3);color:var(--g);padding:2px 7px;border-radius:4px;flex-shrink:0">4</span>
+              <span style="font-size:11px;color:var(--tx)">Mapear prospects — Agronegócio e Civil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd">Progresso dos objetivos</div>
+        <div id="home-okr-bars"></div>
+      </div>
+    </div>
+
+    <!-- IDENTIDADE -->
+    <div class="view" id="v-identidade">
+      <div class="card" style="border-color:rgba(245,200,66,.3)">
+        <div class="card-hd">Golden circle — propósito</div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:8px;overflow:hidden;border:0.5px solid var(--b)">
+          <div style="padding:12px;background:var(--g2);border-right:0.5px solid var(--b)">
+            <div style="font-size:9px;color:var(--g);font-weight:500;letter-spacing:.08em;margin-bottom:5px">POR QUÊ</div>
+            <div style="font-size:11px;color:var(--tx);line-height:1.5">Levar tranquilidade na execução de eventos e ações para marcas.</div>
+          </div>
+          <div style="padding:12px;background:var(--g3);border-right:0.5px solid var(--b)">
+            <div style="font-size:9px;color:var(--g);font-weight:500;letter-spacing:.08em;margin-bottom:5px">COMO</div>
+            <div style="font-size:11px;color:var(--tx);line-height:1.5">Criação, planejamento e execução de eventos ponta a ponta.</div>
+          </div>
+          <div style="padding:12px">
+            <div style="font-size:9px;color:var(--g);font-weight:500;letter-spacing:.08em;margin-bottom:5px">O QUÊ</div>
+            <div style="font-size:11px;color:var(--tx);line-height:1.5">Entregamos experiência de ponta a ponta.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-pair">
+        <div class="arch-card">
+          <div class="arch-card-n">Sábio</div>
+          <div class="arch-card-d">Conhecimento · Verdade · Análise. Especialista, analítico e confiável.</div>
+          <div class="arch-card-ref">Google · TED · BBC</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-card-n">Cara Comum</div>
+          <div class="arch-card-d">Pertencimento · Empatia · Igualdade. Acessível e genuíno.</div>
+          <div class="arch-card-ref">IKEA · Levi's · eBay</div>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd">Tom de comunicação</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div class="row" style="padding:6px 0"><span style="font-size:11px;color:var(--t2)">Pessoa verbal</span><span style="font-size:11px;color:var(--tx)">A UP Time</span></div>
+            <div class="row" style="padding:6px 0"><span style="font-size:11px;color:var(--t2)">Público</span><span style="font-size:11px;color:var(--tx)">Você — humanizado</span></div>
+            <div class="row" style="padding:6px 0;border-bottom:none"><span style="font-size:11px;color:var(--t2)">Praça</span><span style="font-size:11px;color:var(--tx)">SP, RJ → RS</span></div>
+          </div>
+          <div style="margin-top:10px">
+            <div class="card-hd">Personalidade</div>
+            <div class="tone-grid">
+              <div class="tone-row"><span class="tone-a">Tradicional</span><div class="tone-bar"><div class="tone-dot" style="left:35%"></div></div><span class="tone-b">Inovador</span></div>
+              <div class="tone-row"><span class="tone-a">Sério</span><div class="tone-bar"><div class="tone-dot" style="left:45%"></div></div><span class="tone-b">Descontraído</span></div>
+              <div class="tone-row"><span class="tone-a">Formal</span><div class="tone-bar"><div class="tone-dot" style="left:40%"></div></div><span class="tone-b">Informal</span></div>
+              <div class="tone-row"><span class="tone-a">Técnico</span><div class="tone-bar"><div class="tone-dot" style="left:55%"></div></div><span class="tone-b">Popular</span></div>
+              <div class="tone-row"><span class="tone-a">Racional</span><div class="tone-bar"><div class="tone-dot" style="left:50%"></div></div><span class="tone-b">Emocional</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">Benefícios emocionais</div>
+          <div class="tag-wrap">
+            <span class="tag hi">Confiança</span><span class="tag hi">Segurança</span><span class="tag hi">Tranquilidade</span><span class="tag">Robustez</span><span class="tag">Parceria além do Job</span>
+          </div>
+          <div class="card-hd" style="margin-top:12px">Benefícios funcionais</div>
+          <div class="tag-wrap">
+            <span class="tag">Expertise</span><span class="tag">Capilaridade</span><span class="tag">Credibilidade</span><span class="tag">Entrega com excelência</span><span class="tag">Atendimento consultivo</span>
+          </div>
+          <div class="card-hd" style="margin-top:12px">SWOT resumido</div>
+          <div class="swot" style="margin-top:4px">
+            <div class="sw s"><div class="sw-lbl">Forças</div><div class="sw-txt">Comprometimento, expertise, grandes marcas, capilaridade</div></div>
+            <div class="sw w"><div class="sw-lbl">Fraquezas</div><div class="sw-txt">Sem postura corp., sem fee recorrente, equipe por job</div></div>
+            <div class="sw o"><div class="sw-lbl">Oportunidades</div><div class="sw-txt">Agronegócio, Construção Civil, Energia Limpa, SP/RJ</div></div>
+            <div class="sw th2"><div class="sw-lbl">Ameaças</div><div class="sw-txt">Clientes "eu sei fazer", produtores baratos, logística RS</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTEÚDO -->
+    <div class="view" id="v-conteudo">
+      <div class="card">
+        <div class="card-hd">Gerador de conteúdo por canal</div>
+        <div class="sel-row" id="canal-sel">
+          <button class="sel-btn on" data-val="instagram" onclick="selCanal(this)">Instagram</button>
+          <button class="sel-btn" data-val="linkedin" onclick="selCanal(this)">LinkedIn</button>
+          <button class="sel-btn" data-val="blog" onclick="selCanal(this)">Blog</button>
+          <button class="sel-btn" data-val="whatsapp" onclick="selCanal(this)">WhatsApp</button>
+        </div>
+        <div class="sel-row" id="tipo-sel">
+          <button class="sel-btn on" data-val="reel" onclick="selTipo(this)">Reel</button>
+          <button class="sel-btn" data-val="post estático" onclick="selTipo(this)">Post estático</button>
+          <button class="sel-btn" data-val="story" onclick="selTipo(this)">Story</button>
+          <button class="sel-btn" data-val="carrossel" onclick="selTipo(this)">Carrossel</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+          <input class="chat-in" id="tema-input" placeholder="Tema ou contexto do conteúdo...">
+          <button class="send-btn" onclick="gerarConteudo()">Gerar</button>
+        </div>
+        <div class="gen-area" id="gen-out">Selecione canal, formato e informe o tema para gerar o conteúdo.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <button class="sel-btn" onclick="copiarGen()">Copiar</button>
+          <button class="sel-btn" onclick="gerarVariacao()">Gerar variação</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">Calendário editorial — Abril 2026</div>
+        <div class="cal-legend">
+          <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--green)"></div>Instagram</div>
+          <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--blue)"></div>LinkedIn</div>
+          <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--warn)"></div>Blog</div>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-day-hd">Seg</div><div class="cal-day-hd">Ter</div><div class="cal-day-hd">Qua</div>
+          <div class="cal-day-hd">Qui</div><div class="cal-day-hd">Sex</div><div class="cal-day-hd">Sáb</div><div class="cal-day-hd">Dom</div>
+        </div>
+        <div class="cal-grid" id="cal-body"></div>
+        <div id="cal-detail" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <!-- TO DO -->
+    <div class="view" id="v-todo">
+      <div class="card" style="margin-bottom:8px">
+        <div class="card-hd" style="color:var(--red)">Posicionamento &amp; Marca</div>
+        <div id="todo-pos"></div>
+      </div>
+      <div class="card" style="margin-bottom:8px">
+        <div class="card-hd" style="color:var(--blue)">Comunicação &amp; Conteúdo</div>
+        <div id="todo-com"></div>
+      </div>
+      <div class="card">
+        <div class="card-hd" style="color:var(--warn)">Operacional &amp; Processos</div>
+        <div id="todo-ops"></div>
+      </div>
+    </div>
+
+    <!-- OKR -->
+    <div class="view" id="v-okr">
+      <div class="g3" style="margin-bottom:10px">
+        <div class="stat"><span class="stat-v" id="ok-t">3</span><span class="stat-l">Objetivos</span></div>
+        <div class="stat"><span class="stat-v" id="ok-done">0</span><span class="stat-l">Tarefas concluídas</span></div>
+        <div class="stat"><span class="stat-v" id="ok-pct">0%</span><span class="stat-l">Progresso geral</span></div>
+      </div>
+      <div class="card">
+        <div id="okr-list"></div>
+      </div>
+    </div>
+
+    <!-- AGENTE -->
+    <div class="view" id="v-agente">
+      <div class="card">
+        <div class="card-hd">Perguntas rápidas</div>
+        <div class="quick-row">
+          <button class="q-btn" onclick="askAgent('Qual canal devo priorizar essa semana?')">Priorizar canal</button>
+          <button class="q-btn" onclick="askAgent('Diagnostique os problemas mais urgentes da marca')">Diagnóstico urgente</button>
+          <button class="q-btn" onclick="askAgent('Crie uma copy de Instagram alinhada ao tom da marca')">Copy Instagram</button>
+          <button class="q-btn" onclick="askAgent('Sugira pauta para o blog esse mês')">Pauta blog</button>
+          <button class="q-btn" onclick="askAgent('Como a marca deve responder críticas públicas?')">Gestão de crise</button>
+          <button class="q-btn" onclick="askAgent('Quais segmentos de mercado prospectar agora?')">Prospecção</button>
+        </div>
+        <div class="chat-msgs" id="chat-msgs"></div>
+        <div class="chat-row">
+          <input class="chat-in" id="chat-in" placeholder="Pergunte ao agente de marca..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="send-btn" onclick="sendChat()">Enviar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const BRAND = `Você é o agente de inteligência de marca da DropReal — empresa de produção de eventos e comunicação corporativa.
+
+IDENTIDADE:
+- Propósito: Levar tranquilidade na execução de eventos e ações para marcas.
+- Arquétipos: Sábio + Cara Comum
+- Tom: 3ª pessoa (A UP Time), humanizado, trata o público de "você", formalidade 2-3/5
+- Benefícios emocionais: Confiança, Segurança, Tranquilidade, Robustez, Parceria além do Job
+- Benefícios funcionais: Expertise, Capilaridade, Credibilidade, Entrega com excelência, Atendimento consultivo
+
+CANAIS ATIVOS:
+- Instagram: 22 reels/mês, 8 posts estáticos/mês, 5 stories/dia
+- Blog: 8 posts SEO/mês
+- LinkedIn (planejado): autoridade B2B semanal
+
+PROBLEMAS CRÍTICOS (To Do):
+1. Falta de postura corporativa percebida
+2. Sem recorrência de fee mensal
+3. Plano de conteúdo ausente por canal
+4. Tom inconsistente entre canais
+5. Equipe operacional instável (por job)
+
+SWOT:
+- Forças: comprometimento, expertise, atende grandes marcas nacionais, capilaridade
+- Fraquezas: sem postura corporativa, sem fee recorrente, equipe por job
+- Oportunidades: SP/RJ foco, Agronegócio, Construção Civil, Energia Limpa
+- Ameaças: clientes "eu sei fazer", produtores baratos, logística RS
+
+REGRAS DE RESPOSTA:
+- Máximo 3 parágrafos curtos
+- Estrutura: diagnóstico → recomendação → próximo passo
+- Para conteúdo: informe canal, formato, objetivo e copy pronta
+- Seja direto, operacional, sem rodeios`;
+
+function goTab(id, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('v-' + id).classList.add('on');
+}
+
+const todos = {
+  pos: [
+    {n:'01',t:'Falta de postura corporativa percebida',a:'Posicionamento',p:'hi',s:'r'},
+    {n:'02',t:'Ausência de recorrência de fee mensal',a:'Comercial',p:'hi',s:'r'},
+    {n:'03',t:'Reposicionamento regional não executado',a:'Posicionamento',p:'md',s:'r'},
+  ],
+  com: [
+    {n:'04',t:'Sem plano de conteúdo estruturado por canal',a:'Conteúdo',p:'hi',s:'r'},
+    {n:'05',t:'Baixa frequência e inconsistência nas redes',a:'Conteúdo',p:'md',s:'y'},
+    {n:'06',t:'Tom de comunicação não padronizado',a:'Marca',p:'md',s:'r'},
+  ],
+  ops: [
+    {n:'07',t:'Equipe operacional contratada por job',a:'RH',p:'hi',s:'r'},
+    {n:'08',t:'Falta de fluxo financeiro previsível',a:'Financeiro',p:'hi',s:'r'},
+    {n:'09',t:'Sem apresentação comercial atualizada',a:'Comercial',p:'md',s:'r'},
+  ]
+};
+
+const statusLabel = {r:'Não iniciado', y:'Em andamento', g:'Concluído'};
+
+function renderTodos() {
+  ['pos','com','ops'].forEach(cat => {
+    document.getElementById('todo-'+cat).innerHTML = todos[cat].map(item => `
+      <div class="todo-item">
+        <div class="todo-num">${item.n}</div>
+        <div class="todo-body">
+          <div class="todo-title">${item.t}</div>
+          <div class="todo-area">${item.a}</div>
+        </div>
+        <div class="todo-r">
+          <span class="prio ${item.p}">${item.p==='hi'?'Alta':'Média'}</span>
+          <span class="st">
+            <span class="dot ${item.s}"></span>${statusLabel[item.s]}
+          </span>
+        </div>
+      </div>`).join('');
+  });
+}
+
+const okrs = [
+  {
+    id:'o1', label:'OBJ 1 — Identidade e Posicionamento',
+    tasks: [
+      {t:'Finalizar Guia de Comunicação com cliente', done:false},
+      {t:'Definir arquétipos e tom definitivos', done:false},
+      {t:'Criar manual visual (identidade digital)', done:false},
+      {t:'Validar propósito e Golden Circle', done:false},
+    ]
+  },
+  {
+    id:'o2', label:'OBJ 2 — Conteúdo e Presença Digital',
+    tasks: [
+      {t:'Mapear canais ativos e definir objetivos', done:false},
+      {t:'Criar calendário editorial — 90 dias', done:false},
+      {t:'Produzir primeiros 10 reels + 8 posts', done:false},
+      {t:'Configurar métricas e dashboard', done:false},
+    ]
+  },
+  {
+    id:'o3', label:'OBJ 3 — Comercial e Operação Interna',
+    tasks: [
+      {t:'Criar pitch deck atualizado', done:false},
+      {t:'Definir modelo de fee mensal e pacotes', done:false},
+      {t:'Mapear prospects (Agronegócio/Civil)', done:false},
+    ]
+  }
+];
+
+function calcPct(o) {
+  const done = o.tasks.filter(t=>t.done).length;
+  return o.tasks.length ? Math.round(done/o.tasks.length*100) : 0;
+}
+
+function renderOKRs() {
+  const el = document.getElementById('okr-list');
+  const allTasks = okrs.flatMap(o=>o.tasks);
+  const doneCount = allTasks.filter(t=>t.done).length;
+  const pct = allTasks.length ? Math.round(doneCount/allTasks.length*100) : 0;
+  document.getElementById('ok-done').textContent = doneCount;
+  document.getElementById('ok-pct').textContent = pct + '%';
+  document.getElementById('h-pct').textContent = pct + '%';
+  document.getElementById('h-tarefas').textContent = allTasks.length - doneCount;
+
+  el.innerHTML = okrs.map((o,oi) => {
+    const p = calcPct(o);
+    return `<div class="okr-wrap">
+      <div class="okr-hd">
+        <div class="okr-t">${o.label}</div>
+        <div class="okr-p">${p}%</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fg" style="width:${p}%"></div></div>
+      <div class="okr-tasks">
+        ${o.tasks.map((task,ti) => `
+          <div class="okr-task" onclick="toggleTask(${oi},${ti})">
+            <div class="ck ${task.done?'on':''}"></div>
+            <span style="${task.done?'text-decoration:line-through;color:var(--t3)':''}">${task.t}</span>
+          </div>`).join('')}
+      </div>
+      ${oi < okrs.length-1 ? '<div class="divider"></div>' : ''}
+    </div>`;
+  }).join('');
+
+  renderHomeOKRBars();
+}
+
+function renderHomeOKRBars() {
+  const el = document.getElementById('home-okr-bars');
+  if (!el) return;
+  el.innerHTML = okrs.map(o => {
+    const p = calcPct(o);
+    return `<div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span style="font-size:12px;color:var(--tx)">${o.label}</span>
+        <span style="font-size:12px;color:var(--g);font-weight:500">${p}%</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fg" style="width:${p}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function toggleTask(oi, ti) {
+  okrs[oi].tasks[ti].done = !okrs[oi].tasks[ti].done;
+  renderOKRs();
+}
+
+const calPosts = {
+  '2026-04-01':['inst'],'2026-04-02':['li'],'2026-04-03':['inst','blog'],
+  '2026-04-06':['inst'],'2026-04-07':['li'],'2026-04-08':['inst'],
+  '2026-04-09':['blog'],'2026-04-10':['inst','li'],
+  '2026-04-13':['inst'],'2026-04-14':['li','inst'],'2026-04-15':['inst','blog'],
+  '2026-04-16':['inst'],'2026-04-17':['li'],
+  '2026-04-20':['inst','blog'],'2026-04-21':['inst'],'2026-04-22':['li'],
+  '2026-04-23':['inst'],'2026-04-24':['inst','blog'],
+  '2026-04-27':['li'],'2026-04-28':['inst'],'2026-04-29':['inst','blog'],
+  '2026-04-30':['li']
+};
+
+const calLabels = {
+  '2026-04-01':'Reel: bastidores de evento','2026-04-02':'LinkedIn: post de autoridade',
+  '2026-04-03':'Reel + Blog: tendências de eventos 2026','2026-04-07':'LinkedIn: case de cliente',
+  '2026-04-08':'Post estático: benefício emocional','2026-04-09':'Blog: SEO — planejamento de eventos',
+  '2026-04-10':'Reel + LinkedIn: dica rápida','2026-04-14':'Reel + LinkedIn: bastidores',
+  '2026-04-15':'Reel + Blog: guia de fornecedores','2026-04-20':'Reel + Blog: checklist de evento',
+  '2026-04-22':'LinkedIn: mercado de eventos SP','2026-04-24':'Reel + Blog: pós-evento',
+  '2026-04-29':'Reel + Blog: trends abril'
+};
+
+function renderCal() {
+  const el = document.getElementById('cal-body');
+  const firstDay = new Date(2026,3,1).getDay();
+  const offset = (firstDay + 6) % 7;
+  let html = '';
+  for (let i=0; i<offset; i++) html += '<div></div>';
+  for (let d=1; d<=30; d++) {
+    const key = `2026-04-${String(d).padStart(2,'0')}`;
+    const posts = calPosts[key]||[];
+    const isToday = d===14;
+    html += `<div class="cal-day ${isToday?'today':''} ${posts.length?'has-post':''}" onclick="showCalDay('${key}',${d})">
+      <div class="cal-day-num">${d}</div>
+      ${posts.map(p=>`<div class="cal-dot ${p}"></div>`).join('')}
+    </div>`;
+  }
+  el.innerHTML = html;
+}
+
+function showCalDay(key, d) {
+  const el = document.getElementById('cal-detail');
+  const label = calLabels[key];
+  const posts = calPosts[key]||[];
+  if (!posts.length) { el.innerHTML = ''; return; }
+  const typeMap = {inst:'Instagram', li:'LinkedIn', blog:'Blog'};
+  el.innerHTML = `<div style="padding:10px;background:var(--g2);border-radius:6px;border:0.5px solid rgba(245,200,66,.3)">
+    <div style="font-size:10px;color:var(--g);font-weight:500;margin-bottom:4px">04/${String(d).padStart(2,'0')} — ${posts.map(p=>typeMap[p]).join(' + ')}</div>
+    <div style="font-size:12px;color:var(--tx)">${label||'Publicação planejada'}</div>
+  </div>`;
+}
+
+let selCanal_ = 'instagram', selTipo_ = 'reel';
+
+function selCanal(el) {
+  document.querySelectorAll('#canal-sel .sel-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on'); selCanal_ = el.dataset.val;
+}
+
+function selTipo(el) {
+  document.querySelectorAll('#tipo-sel .sel-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on'); selTipo_ = el.dataset.val;
+}
+
+let lastGen = '';
+
+async function gerarConteudo() {
+  const tema = document.getElementById('tema-input').value.trim();
+  if (!tema) { document.getElementById('gen-out').textContent = 'Informe o tema antes de gerar.'; return; }
+  const out = document.getElementById('gen-out');
+  out.textContent = 'Gerando...';
+
+  const prompt = `${BRAND}
+
+Gere um conteúdo para o canal "${selCanal_}", formato "${selTipo_}", sobre o tema: "${tema}".
+
+Responda com:
+- COPY: o texto pronto para publicar
+- OBJETIVO: o que esse conteúdo quer alcançar (1 linha)
+- HASHTAGS: se aplicável (máx 5)
+
+Respeite o tom da marca. Máximo 150 palavras no total.`;
+
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    const d = await r.json();
+    lastGen = d.content?.map(i=>i.text||'').join('') || 'Erro.';
+    out.textContent = lastGen;
+  } catch(e) { out.textContent = 'Erro na conexão com a IA.'; }
+}
+
+async function gerarVariacao() {
+  if (!lastGen) { gerarConteudo(); return; }
+  const out = document.getElementById('gen-out');
+  out.textContent = 'Gerando variação...';
+  const prompt = `${BRAND}
+
+Crie uma variação do seguinte conteúdo, mantendo o mesmo objetivo mas com abordagem diferente:\n\n${lastGen}`;
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    const d = await r.json();
+    lastGen = d.content?.map(i=>i.text||'').join('') || 'Erro.';
+    out.textContent = lastGen;
+  } catch(e) { out.textContent = 'Erro na conexão.'; }
+}
+
+function copiarGen() {
+  const txt = document.getElementById('gen-out').textContent;
+  if (!txt || txt === 'Selecione canal, formato e informe o tema para gerar o conteúdo.') return;
+  navigator.clipboard.writeText(txt).catch(()=>{});
+}
+
+const chatHistory = [];
+
+function addMsg(role, txt) {
+  const el = document.getElementById('chat-msgs');
+  const d = document.createElement('div');
+  d.className = 'msg ' + (role==='ai'?'ai':'us');
+  d.innerHTML = `<div class="msg-lbl">${role==='ai'?'Agente DropReal':'Você'}</div>${txt.replace(/\n/g,'<br>')}`;
+  el.appendChild(d);
+  el.scrollTop = el.scrollHeight;
+}
+
+function addTyping() {
+  const el = document.getElementById('chat-msgs');
+  const d = document.createElement('div');
+  d.id = 'typing';
+  d.className = 'msg ai';
+  d.innerHTML = '<div class="dots"><div class="dt"></div><div class="dt"></div><div class="dt"></div></div>';
+  el.appendChild(d);
+  el.scrollTop = el.scrollHeight;
+}
+
+async function sendChat() {
+  const input = document.getElementById('chat-in');
+  const val = input.value.trim();
+  if (!val) return;
+  input.value = '';
+  addMsg('us', val);
+  chatHistory.push({role:'user',content:val});
+  addTyping();
+
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:BRAND,messages:chatHistory})
+    });
+    const d = await r.json();
+    const txt = d.content?.map(i=>i.text||'').join('') || 'Erro.';
+    document.getElementById('typing')?.remove();
+    chatHistory.push({role:'assistant',content:txt});
+    addMsg('ai', txt);
+  } catch(e) {
+    document.getElementById('typing')?.remove();
+    addMsg('ai','Erro na conexão com a IA.');
+  }
+}
+
+function askAgent(q) {
+  goTab('agente', document.querySelectorAll('.tab')[5]);
+  document.getElementById('chat-in').value = q;
+  sendChat();
+}
+
+function init() {
+  renderTodos();
+  renderOKRs();
+  renderCal();
+  addMsg('ai', 'Sistema iniciado. Tenho acesso ao posicionamento, canais, To Do, OKRs e calendário editorial da DropReal.\n\nComo posso apoiar o time hoje?');
+}
+
+init();
+</script>
